@@ -1,0 +1,44 @@
+name: kernel
+
+# A kernel build takes a while; run it on demand or for release tags only.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["kernel-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc flex bison libelf-dev libssl-dev dwarves
+
+      - name: Cache kernel sources
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fvm-kernel/*.tar.xz
+          key: kernel-src-${{ hashFiles('kernel/VERSION') }}
+
+      - name: Build
+        run: kernel/build.sh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel
+          path: out/
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/kernel-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" out/vmlinux out/bzImage out/config out/SHA256SUMS \
+            --title "Kernel $(cat kernel/VERSION)" \
+            --notes "fvm guest kernel, Linux $(cat kernel/VERSION)."
