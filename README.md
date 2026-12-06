@@ -34,6 +34,22 @@ To use a local build with fvm:
 cp out/vmlinux ~/.local/share/fvm/runtime/vmlinux
 ```
 
+## Images
+
+[`images/ubuntu-server`](images/ubuntu-server/Dockerfile) is Ubuntu 24.04 as
+a server: fvm boots its systemd (the image carries `LABEL fvm.init=systemd`),
+so services start by themselves and `systemctl` works, and it comes with
+OpenSSH, sudo, cron and the usual tools. Every VM gets its own machine id and
+SSH host keys at first boot.
+
+```sh
+fvm run -d --name web --mem 2G ubuntu-server
+fvm shell web
+```
+
+The `images` workflow publishes it as `ghcr.io/mefax/ubuntu-server` (tags
+`24.04` and `latest`) on every change and weekly, for security updates.
+
 ## Releases
 
 The `kernel` workflow builds on demand or for `kernel-*` tags and publishes
