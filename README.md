@@ -38,3 +38,11 @@ cp out/vmlinux ~/.local/share/fvm/runtime/vmlinux
 
 The `kernel` workflow builds on demand or for `kernel-*` tags and publishes
 the files as a GitHub release.
+
+## License
+
+The kernel is Linux, under GPL-2.0. Each release is built, unmodified, from
+the kernel.org source named in [`kernel/VERSION`](kernel/VERSION) with
+[`kernel/fvm.config`](kernel/fvm.config); the release's `config` file is its
+exact configuration. The rest of this repository has no license: all rights
+reserved.
