@@ -12,8 +12,9 @@ One Linux LTS kernel for every fvm VM, on both hypervisors:
 Everything is built in; there are no modules, because the initramfs carries
 only the fvm agent. Beyond the basics it enables what fvm's use cases need:
 erofs and overlayfs for images, namespaces and cgroups for containers inside
-VMs, tun and WireGuard for VPN labs, nftables and iptables, and BPF, kprobes
-and uprobes with BTF for analysis tools.
+VMs, tun and WireGuard for VPN labs, nftables and iptables, BPF, kprobes
+and uprobes with BTF for analysis tools, and KVM and binder for VMs with
+`--nested` (Android emulators, QEMU, Waydroid).
 
 ```sh
 kernel/build.sh out/      # vmlinux, bzImage, config, SHA256SUMS
